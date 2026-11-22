@@ -15,6 +15,7 @@ function Navbar() {
 
   const [user, setUser] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -25,13 +26,19 @@ function Navbar() {
     }
 
     setProfileOpen(false);
+    setMobileMenuOpen(false);
   }, [location.pathname]);
 
   const navClass = ({ isActive }) =>
     isActive ? "active" : "";
 
-  const goToPage = (path) => {
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
     setProfileOpen(false);
+  };
+
+  const goToPage = (path) => {
+    closeMobileMenu();
     navigate(path);
   };
 
@@ -40,46 +47,98 @@ function Navbar() {
     localStorage.removeItem("jobmate_user");
 
     setUser(null);
-    setProfileOpen(false);
+    closeMobileMenu();
 
     navigate("/login", { replace: true });
   };
 
   return (
     <nav className="navbar">
-      {/* Logo */}
-      <Link to="/" className="logo">
+
+      {/* LOGO */}
+      <Link
+        to="/"
+        className="logo"
+        onClick={closeMobileMenu}
+      >
         JobMate AI
       </Link>
 
-      {/* Main navigation */}
-      <div className="nav-links">
-        <NavLink to="/" end className={navClass}>
+      {/* MOBILE HAMBURGER BUTTON */}
+      <button
+        type="button"
+        className={`mobile-menu-toggle ${
+          mobileMenuOpen ? "menu-active" : ""
+        }`}
+        aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => {
+          setMobileMenuOpen((open) => !open);
+          setProfileOpen(false);
+        }}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      {/* MAIN NAVIGATION */}
+      <div
+        id="primary-navigation"
+        className={`nav-links ${
+          mobileMenuOpen ? "mobile-open" : ""
+        }`}
+      >
+
+        <NavLink
+          to="/"
+          end
+          className={navClass}
+          onClick={closeMobileMenu}
+        >
           Home
         </NavLink>
 
-        <NavLink to="/jobs" className={navClass}>
+        <NavLink
+          to="/jobs"
+          className={navClass}
+          onClick={closeMobileMenu}
+        >
           Jobs
         </NavLink>
 
-        <NavLink to="/resume-analyzer" className={navClass}>
+        <NavLink
+          to="/resume-analyzer"
+          className={navClass}
+          onClick={closeMobileMenu}
+        >
           Resume Analyzer
         </NavLink>
 
         {user ? (
           <>
-            <NavLink to="/dashboard" className={navClass}>
+            <NavLink
+              to="/dashboard"
+              className={navClass}
+              onClick={closeMobileMenu}
+            >
               Dashboard
             </NavLink>
 
             {user?.role === "admin" && (
-              <NavLink to="/admin" className={navClass}>
+              <NavLink
+                to="/admin"
+                className={navClass}
+                onClick={closeMobileMenu}
+              >
                 Admin
               </NavLink>
             )}
 
-            {/* Profile dropdown */}
+            {/* PROFILE DROPDOWN */}
             <div className="profile-menu-container">
+
               <button
                 type="button"
                 className="profile-trigger"
@@ -102,6 +161,7 @@ function Navbar() {
 
               {profileOpen && (
                 <div className="profile-dropdown">
+
                   <div className="profile-details">
                     <strong>{user.name || "User"}</strong>
                     <span>{user.email || ""}</span>
@@ -134,7 +194,6 @@ function Navbar() {
                     <span>My Saved Jobs</span>
                   </button>
 
-                  {/* Interview History */}
                   <button
                     type="button"
                     className="profile-menu-item"
@@ -170,18 +229,29 @@ function Navbar() {
                     <span className="profile-menu-icon">↪</span>
                     <span>Logout</span>
                   </button>
+
                 </div>
               )}
             </div>
           </>
         ) : (
           <>
-            <NavLink to="/login" className={navClass}>
+            <NavLink
+              to="/login"
+              className={navClass}
+              onClick={closeMobileMenu}
+            >
               Login
             </NavLink>
 
-            <Link to="/register" className="get-started-link">
-              <button type="button">Get Started</button>
+            <Link
+              to="/register"
+              className="get-started-link"
+              onClick={closeMobileMenu}
+            >
+              <button type="button">
+                Get Started
+              </button>
             </Link>
           </>
         )}

@@ -11517,3 +11517,703 @@ a[href="/saved-jobs"]:hover {
   border-color: #d4baf8;
   background: #fbf8ff;
 }
+
+
+
+/* ==========================================
+   JOBMATE AI - FINAL RESPONSIVE POLISH
+   Preserve existing purple/pink theme
+========================================== */
+
+/* Global overflow protection */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE - 1100px
+========================================== */
+
+@media (max-width: 1100px) {
+  .navbar {
+    height: auto;
+    min-height: 75px;
+    padding: 12px 4%;
+    gap: 14px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .hero {
+    gap: 30px;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 52px);
+  }
+
+  .hero-card {
+    max-width: 100%;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ad-content {
+    min-width: 0;
+  }
+
+  .ad-panel,
+  .ad-management-panel {
+    min-width: 0;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE - 760px
+========================================== */
+
+@media (max-width: 760px) {
+
+  /* Navbar */
+
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 70px;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nav-links > a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .profile-menu-container {
+    margin-left: auto;
+  }
+
+  .nav-links .profile-trigger {
+    min-height: 42px;
+    max-width: 185px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .nav-links .profile-dropdown {
+    width: 280px;
+    max-width: calc(100vw - 24px);
+    right: 0;
+  }
+
+  /* Home page */
+
+  .hero {
+    min-height: auto;
+    padding: 50px 20px;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 7vw, 43px);
+  }
+
+  .hero-card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .features {
+    padding: 45px 20px;
+  }
+
+  .features h2 {
+    font-size: 28px;
+  }
+
+  /* Jobs and Resume pages */
+
+  .jobs-page,
+  .resume-page {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .job-card {
+    min-width: 0;
+  }
+
+  .job-card-top,
+  .job-card-bottom {
+    flex-wrap: wrap;
+  }
+
+  .resume-upload-card {
+    max-width: 100%;
+  }
+
+  /* Dashboard */
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Interview Practice */
+
+  .interview-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .interview-sidebar,
+  .interview-workspace {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .answer-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .answer-footer button {
+    width: 100%;
+  }
+
+  /* Feature grids */
+
+  .resume-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Admin dashboard */
+
+  .ad-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-main,
+  .ad-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ad-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ad-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ad-table {
+    min-width: 680px;
+  }
+
+  .ad-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-management-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ad-management-heading button {
+    width: 100%;
+  }
+
+  /* Common cards */
+
+  .dashboard-card,
+  .feature-card,
+  .ad-panel {
+    min-width: 0;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE - 480px
+========================================== */
+
+@media (max-width: 480px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  /* Navbar */
+
+  .navbar {
+    padding: 11px 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 5px;
+  }
+
+  .nav-links > a {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .nav-links .profile-trigger {
+    max-width: 155px;
+    gap: 6px;
+  }
+
+  .nav-links .profile-dropdown {
+    width: 275px;
+    max-width: calc(100vw - 20px);
+  }
+
+  /* Home */
+
+  .hero {
+    padding: 40px 16px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+  }
+
+  .hero-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .feature-grid,
+  .resume-info-grid,
+  .dashboard-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Authentication */
+
+  .auth-card,
+  .register-card {
+    padding: 26px 18px;
+  }
+
+  .auth-card h1,
+  .register-card h1 {
+    font-size: 26px;
+  }
+
+  /* Jobs and Resume */
+
+  .jobs-header h1,
+  .resume-header h1 {
+    font-size: 32px;
+  }
+
+  .job-card {
+    padding: 16px;
+  }
+
+  .resume-upload-card {
+    padding: 25px 15px;
+  }
+
+  /* Dashboard */
+
+  .dashboard-welcome h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-card {
+    padding: 18px 15px;
+  }
+
+  /* Interview Practice */
+
+  .feature-page {
+    padding: 23px 12px 35px;
+  }
+
+  .interview-sidebar,
+  .interview-workspace {
+    padding: 16px;
+  }
+
+  .interview-workspace h2 {
+    font-size: 21px;
+  }
+
+  .interview-question-link {
+    font-size: 12px;
+  }
+
+  /* Admin */
+
+  .ad-content {
+    padding: 14px 10px;
+  }
+
+  .ad-topbar {
+    padding: 14px 12px;
+  }
+
+  .ad-topbar h1 {
+    font-size: 16px;
+  }
+
+  .ad-side-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ad-side-nav > button {
+    min-width: 0;
+    padding: 9px 7px;
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .ad-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ad-stat-card {
+    min-width: 0;
+    padding: 12px 9px;
+  }
+
+  .ad-stat-card strong {
+    font-size: 21px;
+  }
+
+  .ad-panel,
+  .ad-management-panel {
+    padding: 15px 11px;
+  }
+
+  .ad-welcome-banner h2 {
+    font-size: 23px;
+  }
+
+  .ad-table {
+    min-width: 650px;
+  }
+
+  .ad-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+}
+
+/* ==========================================
+   VERY SMALL MOBILE - 360px
+========================================== */
+
+@media (max-width: 360px) {
+
+  .navbar {
+    padding: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links > a {
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  .nav-links .profile-trigger {
+    max-width: 135px;
+    padding: 6px 8px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .ad-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-side-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+
+/* ==========================================
+   JOBMATE AI - MOBILE HAMBURGER NAVBAR
+========================================== */
+
+/* Hide hamburger on desktop */
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 760px) {
+
+  .navbar {
+    position: relative;
+    z-index: 3000;
+    min-height: 68px;
+    height: auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+
+  /* Hamburger button */
+
+  .mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid #e5d5fa;
+    border-radius: 11px;
+    background: white;
+    cursor: pointer;
+    padding: 9px;
+    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.08);
+  }
+
+  .mobile-menu-toggle span {
+    display: block;
+    width: 21px;
+    height: 2px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    transition: all 0.25s ease;
+  }
+
+  /* Hamburger animation */
+
+  .mobile-menu-toggle.menu-active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu-toggle.menu-active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-toggle.menu-active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Dropdown navigation panel */
+
+  .navbar .nav-links {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 15px 18px 20px;
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid #f0e6fb;
+    border-bottom: 1px solid #e8def8;
+    box-shadow: 0 16px 30px rgba(52, 37, 110, 0.13);
+    backdrop-filter: blur(16px);
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+  }
+
+  .navbar .nav-links.mobile-open {
+    display: flex !important;
+  }
+
+  /* Navigation links */
+
+  .navbar .nav-links > a {
+    display: flex !important;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    white-space: normal;
+    color: #514b63;
+  }
+
+  .navbar .nav-links > a:hover,
+  .navbar .nav-links > a.active {
+    background: #f5edff;
+    color: #7c3aed;
+  }
+
+  .navbar .nav-links > .get-started-link {
+    padding: 0;
+  }
+
+  .navbar .nav-links > .get-started-link button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* Profile area */
+
+  .navbar .profile-menu-container {
+    width: 100%;
+    margin: 5px 0 0;
+  }
+
+  .navbar .nav-links .profile-trigger {
+    width: 100%;
+    max-width: none;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+
+  .navbar .profile-dropdown {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: none;
+    margin-top: 9px;
+    box-shadow: none;
+    border-radius: 12px;
+    background: #faf7ff;
+  }
+
+  .navbar .profile-menu-item {
+    width: 100%;
+    min-height: 43px;
+    text-align: left;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 10px 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .mobile-menu-toggle {
+    width: 41px;
+    height: 41px;
+  }
+
+  .navbar .nav-links {
+    padding: 12px;
+  }
+}

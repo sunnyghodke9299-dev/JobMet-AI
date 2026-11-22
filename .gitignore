@@ -23,3 +23,16 @@ build/
 
 # VS Code
 .vscode/
+
+# Python testing and cache
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
